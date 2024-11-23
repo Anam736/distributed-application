@@ -17,7 +17,9 @@ public class product {
             this.color = color;
         }
 
-        // Getters and Setters
+
+
+    // Getters and Setters
         public Long getId() {
             return id;
         }
