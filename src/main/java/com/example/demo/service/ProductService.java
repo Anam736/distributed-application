@@ -22,9 +22,14 @@ public class ProductService {
     }
 
     // Get all products
+    //public List<product> getAllProducts() {
+        //return products;
+    //}
     public List<product> getAllProducts() {
-        return products;
+        System.out.println("Fetching all products: " + products);
+        return products; // Make sure this list is not null or empty
     }
+
 
     // Get a product by ID
     public product getProductById(Long id) {

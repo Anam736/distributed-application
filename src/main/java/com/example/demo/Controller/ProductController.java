@@ -2,7 +2,9 @@ package com.example.demo.Controller;
 import com.example.demo.model.product;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.example.demo.service.ProductService;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.ui.Model;
 
 import java.util.Arrays;
 import java.util.List;
@@ -11,7 +13,7 @@ import java.util.stream.Collectors;
 
 import static com.example.demo.service.ProductService.products;
 
-@RestController
+@Controller
 public class ProductController {
     @Autowired
     private ProductService ProductService;
@@ -29,18 +31,41 @@ public class ProductController {
 //        return product.orElse(null);
 //    }
 
-    @GetMapping("/products")
-    public List<product> getAllProducts() {
-        return ProductService.getAllProducts();
-    }
-    @GetMapping("/products/{id}")
-    public product getProductDetails(@PathVariable Long id) {
-        product product = ProductService.getProductById(id);
-        if (product == null) {
-            throw new RuntimeException("Product with id " + id + " not found");
-        }
-        return product;
-    }
+//    @GetMapping("/products")
+//    public List<product> getAllProducts() {
+//        return ProductService.getAllProducts();
+//    }
+@GetMapping("/products")
+public String showCatalog(Model model) {
+    List<product> products = ProductService.getAllProducts();
+    model.addAttribute("products", products);
+    return "catalog.html"; // This should match the catalog.html template
+}
+
+@GetMapping("/products/{id}")
+public String showProductDetail(@PathVariable("id") Long id, Model model) {
+    product product = ProductService.getProductById(id);
+    model.addAttribute("product", product);
+    return "product-detail"; // This should match the product-detail.html template
+}
+
+//    @GetMapping("/products/{id}")
+//    public product getProductDetails(@PathVariable Long id) {
+//         product = ProductService.getProductById(id);
+//        if (product == null) {
+//            throw new RuntimeException("Product with id " + id + " not found");
+//        }
+//        return product;
+//    }
+//@GetMapping("/products/{id}")
+//public String getProductDetails(@PathVariable Long id, Model model) {
+//    product product = ProductService.getProductById(id);
+//    if (product == null) {
+//        throw new RuntimeException("Product with id " + id + " not found");
+//    }
+//    model.addAttribute("product", product); // Add the product to the model
+//    return "product-detail"; // Render the product-detail.html template
+//}
     // Endpoint to filter products by color
     @GetMapping("/products/filtered")
     public List<product> getFilteredProducts(@RequestParam(required = false) String color,
@@ -75,10 +100,14 @@ public class ProductController {
 //        }
 
     @PostMapping("/products/add")
+    @ResponseBody
+
     public product addProduct(@RequestBody product newProduct) {
         return ProductService.addProduct(newProduct.getName(), newProduct.getColor(), newProduct.getPrice(), newProduct.getSize());
     }
     @DeleteMapping("/products/{id}")
+    @ResponseBody
+
     public List<product> deleteProduct(@PathVariable Long id) {
         List<product> remainingProducts = ProductService.deleteProductById(id);
         if (remainingProducts == null) {
@@ -87,6 +116,8 @@ public class ProductController {
         return remainingProducts; // Return the list of remaining products after deletion
     }
     @PutMapping("/products/update")
+    @ResponseBody
+
     public product updateProduct(@RequestBody product updatedProduct) {
         product product = ProductService.updateProduct(updatedProduct);
         if (product == null) {
