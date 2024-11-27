@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Shopping Cart</title>
+</head>
+<body>
+<h1>Your Shopping Cart</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Price</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="entry : ${cart.products.entrySet()}">
+        <td th:text="${entry.key.name}">Product Name</td>
+        <td th:text="${entry.value}">Quantity</td>
+        <td th:text="${entry.key.price * entry.value}">Price</td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Total Price: <span th:text="${totalPrice}">0</span></h2>
+
+<button><a href="/products">Continue Shopping</a></button>
+</body>
+</html>

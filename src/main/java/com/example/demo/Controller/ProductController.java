@@ -35,11 +35,16 @@ public class ProductController {
 //    public List<product> getAllProducts() {
 //        return ProductService.getAllProducts();
 //    }
+@GetMapping("/")
+public String showIndex() {
+    return "index"; // Ensure this matches `index.html` in the `templates` folder
+}
+
 @GetMapping("/products")
 public String showCatalog(Model model) {
     List<product> products = ProductService.getAllProducts();
     model.addAttribute("products", products);
-    return "catalog.html"; // This should match the catalog.html template
+    return "catalog"; // This should match the catalog.html template
 }
 
 @GetMapping("/products/{id}")
@@ -99,22 +104,54 @@ public String showProductDetail(@PathVariable("id") Long id, Model model) {
 //        return ProductService.addProduct(name, color, price, size);
 //        }
 
+    //@PostMapping("/products/add")
+    //@ResponseBody
+   // public product addProduct(@RequestBody product newProduct) {
+     //   return ProductService.addProduct(newProduct.getName(), newProduct.getColor(), newProduct.getPrice(), newProduct.getSize());
+    //}
+    @GetMapping("/products/add")
+    public String showAddProductForm() {
+        return "add-product"; // Matches `add-product.html` in the templates folder
+    }
+
     @PostMapping("/products/add")
-    @ResponseBody
+    public String addProduct(@RequestParam String name,
+                             @RequestParam String color,
+                             @RequestParam double price,
+                             @RequestParam String size,
+                             Model model) {
+        // Add the new product using the service
+        product newProduct = ProductService.addProduct(name, color, price, size);
 
-    public product addProduct(@RequestBody product newProduct) {
-        return ProductService.addProduct(newProduct.getName(), newProduct.getColor(), newProduct.getPrice(), newProduct.getSize());
+        // Redirect to the product detail page of the newly created product
+        return "redirect:/products/" + newProduct.getId();
     }
-    @DeleteMapping("/products/{id}")
-    @ResponseBody
+    // Controller to handle the catalog page with edit mode
+    @GetMapping("/catalog")
+    public String showCatalogWithMode(@RequestParam(required = false, defaultValue = "false") boolean edit, Model model) {
+        List<product> products = ProductService.getAllProducts(); // Get all products
+        model.addAttribute("products", products);
+        model.addAttribute("edit", edit); // Pass 'edit' mode to the view
+        return "catalog"; // This should map to the catalog.html template
+    }
+    @GetMapping("/product-delete/{id}")
+    public String deleteProduct(@PathVariable Long id) {
+        List<product> remainingProducts = ProductService.deleteProductById(id); // Delete the product
+        return "redirect:/catalog?edit=true"; // Redirect back to the catalog with edit mode enabled
+    }
 
-    public List<product> deleteProduct(@PathVariable Long id) {
-        List<product> remainingProducts = ProductService.deleteProductById(id);
-        if (remainingProducts == null) {
-            throw new RuntimeException("Product with id " + id + " not found");
-        }
-        return remainingProducts; // Return the list of remaining products after deletion
-    }
+
+
+//    @DeleteMapping("/products/{id}")
+//    @ResponseBody
+//
+//    public List<product> deleteProduct(@PathVariable Long id) {
+//        List<product> remainingProducts = ProductService.deleteProductById(id);
+//        if (remainingProducts == null) {
+//            throw new RuntimeException("Product with id " + id + " not found");
+//        }
+//        return remainingProducts; // Return the list of remaining products after deletion
+//    }
     @PutMapping("/products/update")
     @ResponseBody
 

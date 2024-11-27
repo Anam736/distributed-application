@@ -8,6 +8,10 @@
 <p>Price: <span th:text="${product.price}"></span></p>
 <p>Size: <span th:text="${product.size}"></span></p>
 <p>Color: <span th:text="${product.color}"></span></p>
+<a th:href="@{/cart-add/{id}(id=${product.id})}">
+    <button>Add to Cart</button>
+</a>
+<br>
 <a href="/products">Back to Catalog</a>
 </body>
 </html>
