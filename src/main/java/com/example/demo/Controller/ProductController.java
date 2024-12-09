@@ -1,22 +1,25 @@
 package com.example.demo.Controller;
+import com.example.demo.dto.ProductDetailDTO;
 import com.example.demo.model.product;
+import com.example.demo.service.InventoryService;
+import com.example.demo.service.ProductDetailFacade;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.example.demo.service.ProductService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
-
-import static com.example.demo.service.ProductService.products;
+import java.util.*;
 
 @Controller
 public class ProductController {
     @Autowired
     private ProductService ProductService;
+    @Autowired
+    private InventoryService inventoryService;
+    @Autowired
+    private ProductDetailFacade productDetailFacade;
+
 //    private static final List<product> products = Arrays.asList(
 //            new product(1L, "T-Shirt", 19.99, "M", "Red"),
 //            new product(2L, "Jeans", 49.99, "L", "Blue"),
@@ -40,19 +43,44 @@ public String showIndex() {
     return "index"; // Ensure this matches `index.html` in the `templates` folder
 }
 
+//@GetMapping("/products")
+//public String showCatalog(Model model) {
+//    List<product> products = ProductService.getAllProducts();
+//    model.addAttribute("products", products);
+//    return "catalog"; // This should match the catalog.html template
+//}
 @GetMapping("/products")
 public String showCatalog(Model model) {
     List<product> products = ProductService.getAllProducts();
+    Map<Long, Integer> stockMap = new HashMap<>();
+
+    for (product p : products) {
+        stockMap.put(p.getId(), inventoryService.getStockForProductId(p.getId()));
+    }
+
     model.addAttribute("products", products);
-    return "catalog"; // This should match the catalog.html template
+    model.addAttribute("stockMap", stockMap); // Add stockMap to the model
+    return "catalog";
 }
 
+
+//    @GetMapping("/products/{id}")
+//    public String showProductDetail(@PathVariable("id") Long id, Model model) {
+//    product product = ProductService.getProductById(id);
+//    model.addAttribute("product", product);
+//    return "product-detail"; // This should match the product-detail.html template
+//}
 @GetMapping("/products/{id}")
 public String showProductDetail(@PathVariable("id") Long id, Model model) {
-    product product = ProductService.getProductById(id);
-    model.addAttribute("product", product);
-    return "product-detail"; // This should match the product-detail.html template
+    // Use the facade to get ProductDetailDTO
+    ProductDetailDTO productDetailDTO = productDetailFacade.getProductDetail(id);
+
+    // Add ProductDetailDTO to the model
+    model.addAttribute("productDetailDTO", productDetailDTO);
+
+    return "product-detail"; // This matches the product-detail.html template
 }
+
 
 //    @GetMapping("/products/{id}")
 //    public product getProductDetails(@PathVariable Long id) {
@@ -131,7 +159,7 @@ public String showProductDetail(@PathVariable("id") Long id, Model model) {
     public String showCatalogWithMode(@RequestParam(required = false, defaultValue = "false") boolean edit, Model model) {
         List<product> products = ProductService.getAllProducts(); // Get all products
         model.addAttribute("products", products);
-        model.addAttribute("edit", edit); // Pass 'edit' mode to the view
+        model.addAttribute("edit", edit);
         return "catalog"; // This should map to the catalog.html template
     }
     @GetMapping("/product-delete/{id}")

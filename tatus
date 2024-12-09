@@ -1,0 +1,60 @@
+[33mcommit ac4ecef79f5667890fb2da046ee3b28dafafd8df[m[33m ([m[1;36mHEAD -> [m[1;32mmain[m[33m)[m
+Author: fd0000719 <anam.suroor@informatik.hs-fulda.de>
+Date:   Wed Nov 27 23:36:44 2024 +0100
+
+    exercise 3
+
+[33mcommit 3523acff1a2314c9df60f6755e6ab99cf544998b[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Anam736 <anam.suroor@informatik.hs-fulda.de>
+Date:   Wed Nov 27 00:17:26 2024 +0100
+
+    ex3 q4
+
+[33mcommit bdbaf0cb24e5d5fba48d4b3021c3cb8172018627[m
+Merge: 7696572 fa099e7
+Author: Anam736 <anam.suroor@informatik.hs-fulda.de>
+Date:   Tue Nov 26 22:37:15 2024 +0100
+
+    Merge branch 'main' of https://gitlab.cs.hs-fulda.de/fd0000719/distributed-applications-24-25
+
+[33mcommit 7696572f2188897c288606ed92a19147cb7103be[m
+Author: fd0000719 <anam.suroor@informatik.hs-fulda.de>
+Date:   Sat Nov 23 23:26:43 2024 +0100
+
+    exercise2
+
+[33mcommit fa099e7ca20eb625681e8cadf04aa24d44b22509[m
+Author: fd0000719 <anam.suroor@informatik.hs-fulda.de>
+Date:   Sun Nov 24 19:13:53 2024 +0000
+
+    Added 1510188.mnr for Moodle reference.
+
+[33mcommit e63947cef53bdd9678486c5f919c7c0414e10122[m
+Author: Anam736 <princesssuroor@gmail.com>
+Date:   Sat Nov 23 23:26:43 2024 +0100
+
+    exercise2
+
+[33mcommit dc82b5abde9572a07face099251105e2d39efa45[m
+Author: fd0000719 <anam.suroor@informatik.hs-fulda.de>
+Date:   Mon Nov 18 19:18:03 2024 +0100
+
+    exercise1
+
+[33mcommit 8300690668be7aa1967881607ff3ab9de97a33a4[m
+Author: fd0000719 <anam.suroor@informatik.hs-fulda.de>
+Date:   Tue Nov 12 18:30:26 2024 +0100
+
+    q6 bonus
+
+[33mcommit c8694574728d2ee9681e999fc00bc80957101ca4[m
+Author: fd0000719 <anam.suroor@informatik.hs-fulda.de>
+Date:   Tue Nov 12 18:09:12 2024 +0100
+
+    q6
+
+[33mcommit 1ab05b1de4cce171979f2b961b5a97796ca7bffb[m
+Author: fd0000719 <anam.suroor@informatik.hs-fulda.de>
+Date:   Tue Nov 12 17:26:31 2024 +0100
+
+    Initial commit

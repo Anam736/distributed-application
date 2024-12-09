@@ -5,7 +5,7 @@ import com.example.demo.model.ShoppingCart;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-@Service  // Ensure this annotation is present
+@Service
 public class ShoppingCartService {
 
     private final ShoppingCart shoppingCart = new ShoppingCart();
@@ -13,15 +13,26 @@ public class ShoppingCartService {
     @Autowired
     private ProductService productService;
 
-    // Method to add a product to the cart
+    @Autowired
+    private InventoryService inventoryService;
+
+
     public void addProductToCart(Long productId) {
         product product = productService.getProductById(productId);
         if (product != null) {
-            shoppingCart.addProduct(product);
+            boolean stockAvailable = inventoryService.reduceStockForProductId(productId);
+            if (stockAvailable) {
+                shoppingCart.addProduct(product);
+                System.out.println("Product added to cart.");
+            } else {
+                System.out.println("Product out of stock!");
+            }
+        } else {
+            System.out.println("Product not found.");
         }
     }
 
-    // Method to get the current shopping cart
+
     public ShoppingCart getCart() {
         return shoppingCart;
     }

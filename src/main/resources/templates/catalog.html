@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <title>Product Catalog</title>
 </head>
@@ -9,16 +9,17 @@
     <div th:each="product : ${products}">
         <a th:href="@{/products/{id}(id=${product.id})}" th:text="${product.name}"></a>
         - <span th:text="${product.price}"></span>
+        <br>
+        <span>Stock: <span th:text="${stockMap[product.id]}"></span></span>
+
         <span th:if="${edit}">
-                <a th:href="@{/product-delete/{id}(id=${product.id})}">Delete</a>
-            </span>
+            <a th:href="@{/product-delete/{id}(id=${product.id})}">Delete</a>
+        </span>
     </div>
     <br>
     <button><a href="/catalog?edit=true">Enable Edit Mode</a></button>
-   <button> <a href="/catalog?edit=false">Disable Edit Mode</a></button>
-
+    <button><a href="/catalog?edit=false">Disable Edit Mode</a></button>
 </ul>
 <button onclick="window.location.href='/';">Back to Dashboard</button>
-
 </body>
 </html>
