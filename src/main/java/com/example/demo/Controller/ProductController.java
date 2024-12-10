@@ -50,16 +50,27 @@ public String showIndex() {
 //    return "catalog"; // This should match the catalog.html template
 //}
 @GetMapping("/products")
-public String showCatalog(Model model) {
-    List<product> products = ProductService.getAllProducts();
-    Map<Long, Integer> stockMap = new HashMap<>();
+public String showCatalog(@RequestParam(required = false) String color,@RequestParam(required = false) String name,  Model model) {
+    List<product> products;
+    if (name != null && !name.isEmpty()) {
+        // Fetch products filtered by name
+        products = ProductService.getProductsByName(name);}
 
+    else if (color != null && !color.isEmpty()) {
+        // Fetch products filtered by color
+        products = ProductService.getProductsByColor(color);
+    } else {
+        // Fetch all products if no filter is applied
+        products = ProductService.getAllProducts();
+    }
+
+    Map<Long, Integer> stockMap = new HashMap<>();
     for (product p : products) {
-        stockMap.put(p.getId(), inventoryService.getStockForProductId(p.getId()));
+        stockMap.put(p.getId(), inventoryService.getStockForProductId(p.getId(), (int) (Math.random() * 10) + 5));
     }
 
     model.addAttribute("products", products);
-    model.addAttribute("stockMap", stockMap); // Add stockMap to the model
+    model.addAttribute("stockMap", stockMap);
     return "catalog";
 }
 
@@ -155,20 +166,24 @@ public String showProductDetail(@PathVariable("id") Long id, Model model) {
         return "redirect:/products/" + newProduct.getId();
     }
     // Controller to handle the catalog page with edit mode
-    @GetMapping("/catalog")
-    public String showCatalogWithMode(@RequestParam(required = false, defaultValue = "false") boolean edit, Model model) {
-        List<product> products = ProductService.getAllProducts(); // Get all products
-        model.addAttribute("products", products);
-        model.addAttribute("edit", edit);
-        return "catalog"; // This should map to the catalog.html template
-    }
+//    @GetMapping("/catalog")
+//    public String showCatalogWithMode(@RequestParam(required = false, defaultValue = "false") boolean edit, Model model) {
+//        List<product> products = ProductService.getAllProducts(); // Get all products
+//        model.addAttribute("products", products);
+//        model.addAttribute("edit", edit);
+//        return "catalog"; // This should map to the catalog.html template
+//    }
     @GetMapping("/product-delete/{id}")
     public String deleteProduct(@PathVariable Long id) {
         List<product> remainingProducts = ProductService.deleteProductById(id); // Delete the product
         return "redirect:/catalog?edit=true"; // Redirect back to the catalog with edit mode enabled
     }
-
-
+//    @GetMapping("/product/search")
+//    public String searchProducts(@RequestParam("name") String name, Model model) {
+//        List<product> products = ProductService.getProductsByName(name);
+//        model.addAttribute("products", products);
+//        return "catalog"; // Return the same catalog view
+//    }
 
 //    @DeleteMapping("/products/{id}")
 //    @ResponseBody

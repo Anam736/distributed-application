@@ -15,7 +15,7 @@ public class AddToCartFacade {
 
     public ShoppingCart addToCart(Long productId) {
         // Check the available stock from InventoryService
-        int availableStock = inventoryService.getStockForProductId(productId);
+        int availableStock = inventoryService.getStockForProductId(productId, (int) (Math.random() * 10) + 5);
 
         // If there is no stock left, throw an exception or return null
         if (availableStock <= 0) {

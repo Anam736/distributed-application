@@ -19,13 +19,13 @@ public class InventoryService {
     }
 
     // Get stock for a specific product
-    public int getStockForProductId(Long productId) {
+    public int getStockForProductId(Long productId, int i) {
         return inventory.getOrDefault(productId, 0);
     }
 
     // Reduce stock for a specific product
     public boolean reduceStockForProductId(Long productId) {
-        int currentStock = getStockForProductId(productId);
+        int currentStock = getStockForProductId(productId, (int) (Math.random() * 10) + 5);
         if (currentStock > 0) {
             inventory.put(productId, currentStock - 1);
             return true; // Stock successfully reduced

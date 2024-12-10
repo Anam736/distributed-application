@@ -25,7 +25,7 @@ public class ProductDetailFacade {
         product product = productService.getProductById(productId);
 
         // Fetch stock information from InventoryService
-        int stock = inventoryService.getStockForProductId(productId);
+        int stock = inventoryService.getStockForProductId(productId, (int) (Math.random() * 10) + 5);
         boolean isSoldOut = stock == 0;
 
         return new ProductDetailDTO(product, stock, isSoldOut);

@@ -1,13 +1,20 @@
 package com.example.demo.model;
+import jakarta.persistence.*;
+
+@Entity
+@NamedQuery(name = "Product.findByName", query = "SELECT p FROM product p WHERE LOWER(p.name) = LOWER(?1)")
 
 public class product {
-
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
         private Long id;
         private String name;
         private double price;
         private String size;
         private String color;
 
+    public product() {
+    }
         // Constructor
         public product(Long id, String name, double price, String size, String color) {
             this.id = id;
