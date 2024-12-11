@@ -1,6 +1,6 @@
 
 package com.example.demo.config;
-
+import java.math.BigDecimal; // Import statement
 import com.example.demo.model.product;
 import com.example.demo.repository.ProductRepository;
 import com.example.demo.service.InventoryService;
@@ -22,18 +22,18 @@ import java.util.Arrays;
             return args -> {
                 // Hardcoded products
                 product[] products = {
-                        new product(null, "T-Shirt", 19.99, "M", "Red"),
-                        new product(null, "Jeans", 39.99, "L", "Blue"),
-                        new product(null, "Sweater", 29.99, "M", "Green"),
-                        new product(null, "Jacket", 59.99, "L", "Black"),
-                        new product(null, "Sneakers", 49.99, "42", "White"),
-                        new product(null, "Backpack", 24.99, "One Size", "Gray"),
-                        new product(null, "Hat", 9.99, "One Size", "Black"),
-                        new product(null, "Scarf", 14.99, "One Size", "Yellow"),
-                        new product(null, "Watch", 99.99, "One Size", "Silver"),
-                        new product(null, "Sunglasses", 19.99, "One Size", "Brown")
+                        new product(null, "T-Shirt", new BigDecimal("19.99"), "M", "Red"),
+                        new product(null, "Jeans", new BigDecimal("39.99"), "L", "Blue"),
+                        new product(null, "Sweater", new BigDecimal("29.99"), "M", "Green"),
+                        new product(null, "Jacket", new BigDecimal("59.99"), "L", "Black"),
+                        new product(null, "Sneakers", new BigDecimal("49.99"), "42", "Blue"),
+                        new product(null, "Backpack", new BigDecimal("24.99"), "One Size", "Blue"),
+                        new product(null, "Hat", new BigDecimal("9.99"), "One Size", "Black"),
+                        new product(null, "Scarf", new BigDecimal("14.99"), "One Size", "Black"),
+                        new product(null, "Watch", new BigDecimal("99.99"), "One Size", "Red"),
+                        new product(null, "Sunglasses", new BigDecimal("19.99"), "One Size", "Red"),
+                        new product(null, "headband", new BigDecimal("19.79"), "One Size", "blue"),
                 };
-
                 // Save products and set inventory
                 Arrays.stream(products).forEach(product -> {
                     product savedProduct = productRepository.save(product);

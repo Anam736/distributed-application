@@ -5,10 +5,17 @@ import com.example.demo.service.InventoryService;
 import com.example.demo.service.ProductDetailFacade;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.example.demo.service.ProductService;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 
+import java.math.BigDecimal;
 import java.util.*;
 
 @Controller
@@ -156,7 +163,7 @@ public String showProductDetail(@PathVariable("id") Long id, Model model) {
     @PostMapping("/products/add")
     public String addProduct(@RequestParam String name,
                              @RequestParam String color,
-                             @RequestParam double price,
+                             @RequestParam BigDecimal price,
                              @RequestParam String size,
                              Model model) {
         // Add the new product using the service
@@ -195,6 +202,21 @@ public String showProductDetail(@PathVariable("id") Long id, Model model) {
 //        }
 //        return remainingProducts; // Return the list of remaining products after deletion
 //    }
+
+    @GetMapping("/catalog-paginated")
+    public String getPaginatedCatalog(
+            @PageableDefault(size = 3) Pageable pageable, // Default page size set to 3
+            Model model) {
+        Page<product> productPage = ProductService.getAllProducts(pageable);
+
+        // Add the product page and pagination details to the model
+        model.addAttribute("productPage", productPage);
+        model.addAttribute("currentPage", pageable.getPageNumber());
+        model.addAttribute("hasNext", productPage.hasNext());
+        model.addAttribute("hasPrevious", productPage.hasPrevious());
+
+        return "catalog-paginated";
+    }
     @PutMapping("/products/update")
     @ResponseBody
 

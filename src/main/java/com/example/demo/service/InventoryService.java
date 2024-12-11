@@ -13,9 +13,15 @@ public class InventoryService {
     public InventoryService() {
         inventory.put(1L, 10); // T-Shirt
         inventory.put(2L, 5);  // Jeans
-        inventory.put(3L, 8);  // Jacket
-        inventory.put(4L, 15); // Sneakers
-        inventory.put(5L, 20); // Hat
+        inventory.put(3L, 8);  // Sweater
+        inventory.put(4L, 15); // Jacket
+        inventory.put(5L, 20); // Sneakers
+        inventory.put(6L, 10); // Backpack
+        inventory.put(7L, 12); // Backpack
+        inventory.put(8L, 9); // Backpack
+        inventory.put(9L, 13); // Backpack
+        inventory.put(10L, 3); // Backpack
+        inventory.put(11L, 5); // Backpack
     }
 
     // Get stock for a specific product

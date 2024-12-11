@@ -4,8 +4,82 @@
     <title>Product Catalog</title>
 </head>
 <body>
+<style>
+    /* Basic styling */
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+
+    h1 {
+        color: #333;
+    }
+
+    /* Styling for the form */
+    form {
+        margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+        padding: 5px;
+        margin-right: 10px;
+    }
+    table, th, td {
+        border: 1px solid #ddd;
+    }
+
+    th, td {
+        padding: 8px;
+        text-align: left;
+    }
+    button[type="submit"] {
+        padding: 5px 10px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+        background-color: #45a049;
+    }
+
+    /* Links styling */
+    a {
+        text-decoration: none;
+        color: #000847;
+        margin-right: 10px;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    /* Product list styling */
+    ul {
+        list-style-type: none;
+        padding-left: 0;
+    }
+
+    li {
+        margin-bottom: 10px;
+    }
+
+    /* Buttons styling */
+    button {
+        padding: 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+</style>
 <h1>Product Catalog</h1>
-<form th:action="@{/product}" method="get">
+<form th:action="@{/products}" method="get">
     <input type="text" name="name" placeholder="Search by name" required />
     <button type="submit">Search</button>
 </form>
@@ -20,16 +94,32 @@
 </div>
 <ul>
 
-    <div th:each="product : ${products}">
-        <a th:href="@{/products/{id}(id=${product.id})}" th:text="${product.name}"></a>
-        - <span th:text="${product.price}"></span>
-        <br>
-        <span>Stock: <span th:text="${stockMap[product.id]}"></span></span>
-
-        <span th:if="${edit}">
-            <a th:href="@{/product-delete/{id}(id=${product.id})}">Delete</a>
-        </span>
-    </div>
+    <table>
+        <thead>
+        <tr>
+            <th>Product Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Edit/Delete</th>
+        </tr>
+        </thead>
+        <tbody>
+        <div th:each="product : ${products}">
+            <tr>
+                <td>
+                    <a th:href="@{/products/{id}(id=${product.id})}" th:text="${product.name}"></a>
+                </td>
+                <td th:text="${product.price}"></td>
+                <td>
+                    <span th:text="${stockMap[product.id]}"></span>
+                </td>
+                <td th:if="${edit}">
+                    <a th:href="@{/product-delete/{id}(id=${product.id})}">Delete</a>
+                </td>
+            </tr>
+        </div>
+        </tbody>
+    </table>
     <br>
     <button><a href="/catalog?edit=true">Enable Edit Mode</a></button>
     <button><a href="/catalog?edit=false">Disable Edit Mode</a></button>

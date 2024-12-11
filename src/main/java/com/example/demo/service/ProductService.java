@@ -2,10 +2,12 @@ package com.example.demo.service;
 
 import com.example.demo.model.product;
 import com.example.demo.repository.ProductRepository;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -53,7 +55,7 @@ public class ProductService {
     }
 
     // Add a new product (checking for duplicates)
-    public product addProduct(String name, String color, double price, String size) {
+    public product addProduct(String name, String color, BigDecimal price, String size) {
         if (productRepository.existsByNameAndColor(name, color)) {
             throw new IllegalArgumentException("Product with the same name and color already exists");
         }
@@ -115,6 +117,10 @@ public class ProductService {
             return productRepository.findAll(); // Return the updated list of products
 
 
+    }
+
+    public Page<product> getAllProducts(Pageable pageable) {
+        return productRepository.findAll(pageable); // Pagination is handled here
     }
 //        Optional<product> product = products.stream()
 //                .filter(p -> p.getId().equals(id))

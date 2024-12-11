@@ -1,22 +1,24 @@
 package com.example.demo.model;
 import jakarta.persistence.*;
+import java.math.BigDecimal; // Import statement
 
 @Entity
-@NamedQuery(name = "Product.findByName", query = "SELECT p FROM product p WHERE LOWER(p.name) = LOWER(?1)")
+@NamedQuery(name = "Product.findByName", query = "SELECT p FROM product p WHERE" +
+        " LOWER(p.name) = LOWER(?1)")
 
 public class product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
         private Long id;
         private String name;
-        private double price;
+        private BigDecimal price;
         private String size;
         private String color;
 
     public product() {
     }
         // Constructor
-        public product(Long id, String name, double price, String size, String color) {
+        public product(Long id, String name, BigDecimal price, String size, String color) {
             this.id = id;
             this.name = name;
             this.price = price;
@@ -43,11 +45,11 @@ public class product {
             this.name = name;
         }
 
-        public double getPrice() {
+        public BigDecimal getPrice() {
             return price;
         }
 
-        public void setPrice(double price) {
+        public void setPrice(BigDecimal price) {
             this.price = price;
         }
 
