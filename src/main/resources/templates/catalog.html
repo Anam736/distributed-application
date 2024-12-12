@@ -93,6 +93,7 @@
     <a href="/products" style="margin-right: 10px;">All Products</a>
 </div>
 <ul>
+<!--    <p>Edit Mode: <span th:text="${edit}"></span></p>-->
 
     <table>
         <thead>
@@ -113,16 +114,18 @@
                 <td>
                     <span th:text="${stockMap[product.id]}"></span>
                 </td>
+
                 <td th:if="${edit}">
                     <a th:href="@{/product-delete/{id}(id=${product.id})}">Delete</a>
                 </td>
+
             </tr>
         </div>
         </tbody>
     </table>
     <br>
-    <button><a href="/catalog?edit=true">Enable Edit Mode</a></button>
-    <button><a href="/catalog?edit=false">Disable Edit Mode</a></button>
+    <button><a href="/products?edit=true">Enable Edit Mode</a></button>
+    <button><a href="/products?edit=false">Disable Edit Mode</a></button>
 </ul>
 <button onclick="window.location.href='/';">Back to Dashboard</button>
 </body>

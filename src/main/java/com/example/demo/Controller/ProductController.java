@@ -57,7 +57,7 @@ public String showIndex() {
 //    return "catalog"; // This should match the catalog.html template
 //}
 @GetMapping("/products")
-public String showCatalog(@RequestParam(required = false) String color,@RequestParam(required = false) String name,  Model model) {
+public String showCatalog(@RequestParam(required = false) String color,@RequestParam(required = false) String name,@RequestParam(required = false, defaultValue = "false") boolean edit,  Model model) {
     List<product> products;
     if (name != null && !name.isEmpty()) {
         // Fetch products filtered by name
@@ -78,6 +78,8 @@ public String showCatalog(@RequestParam(required = false) String color,@RequestP
 
     model.addAttribute("products", products);
     model.addAttribute("stockMap", stockMap);
+    model.addAttribute("edit", edit); // Pass edit mode to the view
+
     return "catalog";
 }
 

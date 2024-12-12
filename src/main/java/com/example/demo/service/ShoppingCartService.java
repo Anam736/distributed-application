@@ -6,7 +6,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.example.demo.service.PriceCalculationService;
 
-
+/**
+ * Service class for managing shopping cart operations.
+ * This class handles adding products to the cart, reducing stock, and calculating prices.
+ */
 @Service
 public class ShoppingCartService {
 
@@ -21,12 +24,21 @@ public class ShoppingCartService {
     @Autowired
     private PriceCalculationService priceCalculationService;
 
-
-    // Constructor Injection of ShoppingCart, passing PriceCalculationService to it
+    /**
+     * Constructor to initialize the ShoppingCartService.
+     * This constructor injects the PriceCalculationService and initializes the shopping cart.
+     *
+     * @param priceCalculationService The service used for price calculations.
+     */
     public ShoppingCartService(PriceCalculationService priceCalculationService) {
         this.shoppingCart = new ShoppingCart(priceCalculationService); // Spring will inject the service
     }
 
+    /**
+     * Adds a product to the shopping cart after checking if it is in stock.
+     *
+     * @param productId The ID of the product to be added to the cart.
+     */
     public void addProductToCart(Long productId) {
         product product = productService.getProductById(productId);
         if (product != null) {
@@ -42,7 +54,11 @@ public class ShoppingCartService {
         }
     }
 
-
+    /**
+     * Retrieves the current shopping cart.
+     *
+     * @return The current shopping cart.
+     */
     public ShoppingCart getCart() {
         return shoppingCart;
     }
