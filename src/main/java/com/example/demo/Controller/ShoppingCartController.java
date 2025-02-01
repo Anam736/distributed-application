@@ -23,6 +23,10 @@ public class ShoppingCartController {
         ShoppingCart cart = shoppingCartService.getCart();
         model.addAttribute("cart", cart);
         model.addAttribute("totalPrice", cart.getTotalPrice());
+        model.addAttribute("originalTotalPrice", cart.getOriginalTotalPrice());
+        model.addAttribute("voucherApplied", cart.isVoucherApplied());
+        model.addAttribute("voucherDiscount", shoppingCartService.getVoucherDiscountPercentage());
+
         return "cart"; // Thymeleaf template to display the cart
     }
 
@@ -45,7 +49,8 @@ public class ShoppingCartController {
             // If successful, redirect to the cart page
             model.addAttribute("cart", updatedCart);
             model.addAttribute("totalPrice", updatedCart.getTotalPrice());
-            return "cart"; // Show updated cart page
+
+            return "redirect:/cart"; // Redirect after adding
 
         } catch (IllegalStateException e) {
             // If the product is sold out, add error message and redirect to product detail
@@ -53,4 +58,30 @@ public class ShoppingCartController {
             return "redirect:/product-detail/" + id; // Redirect to product detail page
         }
     }
+    // Apply a voucher to the cart
+    @GetMapping("/cart/voucher")
+    public String applyVoucher() {
+        shoppingCartService.applyVoucher();
+        return "redirect:/cart"; // Redirect after adding
+    }
+
+    // Remove the voucher from the cart
+    @GetMapping("/cart/remove-voucher")
+    public String removeVoucher() {
+        shoppingCartService.removeVoucher();
+        return "redirect:/cart"; // Redirect after adding
+    }
+    @GetMapping("/cart/dollar")
+    public String switchToDollar() {
+        shoppingCartService.switchToDollar();
+        return "redirect:/cart";
+    }
+
+    @GetMapping("/cart/eur")
+    public String switchToEuro() {
+        shoppingCartService.switchToEuro();
+        return "redirect:/cart";
+    }
+
+
 }

@@ -5,6 +5,7 @@
 </head>
 <body>
 <h1>Your Shopping Cart</h1>
+<p>Current Currency: <span th:text="${currentCurrency != null ? currentCurrency : 'EUR'}"></span></p>
 
 <table>
     <thead>
@@ -23,7 +24,30 @@
     </tbody>
 </table>
 
-<h2>Total Price: <span th:text="${totalPrice}">0</span></h2>
+<!--<h2>Total Price: <span th:text="${totalPrice}">0</span></h2>-->
+<h2>Original Total Price: <span th:text="${originalTotalPrice}">0</span></h2>
+<!--<h2>Final Total Price: <span th:text="${totalPrice}">0</span></h2>-->
+
+<!-- Voucher Status -->
+<p th:if="${voucherApplied}" style="color: green; font-weight: bold;">
+    Voucher Applied (<span th:text="${voucherDiscount}"></span>% Discount)
+</p>
+<p th:unless="${voucherApplied}" style="color: red; font-weight: bold;">No Voucher Applied</p>
+
+<!-- Apply/Remove Voucher Buttons -->
+<div>
+    <button th:if="${!voucherApplied}" onclick="window.location.href='/cart/voucher'">Apply Voucher</button>
+    <button th:if="${voucherApplied}" onclick="window.location.href='/cart/remove-voucher'">Remove Voucher</button>
+</div>
+<h2>Final Total Price:
+    <span th:text="${cart.getTotalPrice()}"></span>
+</h2>
+
+<p>Current Currency: <span th:text="${cart.currentCurrency}"></span></p>
+
+<button onclick="window.location.href='/cart/dollar'">Switch to USD ($)</button>
+<button onclick="window.location.href='/cart/eur'">Switch to EUR (€)</button>
+
 
 <button><a href="/products">Continue Shopping</a></button>
 </body>

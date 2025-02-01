@@ -17,6 +17,7 @@ public class InventoryService {
      */
     private final Map<Long, Integer> inventory = new HashMap<>();
 
+
     /**
      * Constructor to initialize the inventory with predefined stock levels for products.
      */
