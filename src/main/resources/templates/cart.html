@@ -44,7 +44,10 @@
 </h2>
 
 <p>Current Currency: <span th:text="${cart.currentCurrency}"></span></p>
-
+<!-- Pay Now Button -->
+<form action="/checkout" method="post">
+    <button type="submit">Pay Now</button>
+</form>
 <button onclick="window.location.href='/cart/dollar'">Switch to USD ($)</button>
 <button onclick="window.location.href='/cart/eur'">Switch to EUR (€)</button>
 
