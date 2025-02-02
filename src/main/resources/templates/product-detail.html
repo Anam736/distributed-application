@@ -22,5 +22,85 @@
 
 <br>
 <a href="/products">Back to Catalog</a>
+<!-- Review Section -->
+<!--<section>-->
+<!--    <h2>Leave a Review</h2>-->
+<!--    <form action="/review" method="post">-->
+<!--        <input type="hidden" name="productId" th:value="${productDetailDTO.product.id}" />-->
+<!--        <input type="hidden" name="productName" th:value="${productDetailDTO.product.name}" />-->
+
+<!--        <label for="userName">Your Name:</label>-->
+<!--        <input type="text" id="userName" name="userName" required><br><br>-->
+
+<!--        <label for="reviewText">Your Review:</label><br>-->
+<!--        <textarea id="reviewText" name="reviewText" rows="4" cols="50" required></textarea><br><br>-->
+
+<!--        <button type="submit">Submit Review</button>-->
+<!--    </form>-->
+<!--</section>-->
+
+<!-- Display Review if present -->
+<!--<div th:if="${review != null}">-->
+<!--    <h3>Review:</h3>-->
+<!--    <p><strong>User:</strong> <span th:text="${review.userName}"></span></p>-->
+<!--    <p><strong>Review:</strong> <span th:text="${review.reviewText}"></span></p>-->
+<!--    <p><strong>Date:</strong> <span th:text="${review.date}"></span></p>-->
+<!--</div>-->
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.5.1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+
+<script>
+    var socket = new SockJS('/review-websocket');  // ✅ Connect to WebSocket
+    var stompClient = Stomp.over(socket);
+
+    stompClient.connect({}, function (frame) {
+        console.log('Connected: ' + frame);
+
+        // ✅ Subscribe to /topic/reviews
+        stompClient.subscribe('/topic/reviews', function (message) {
+            var review = JSON.parse(message.body);
+            displayReview(review);
+        });
+    });
+
+    function sendReview() {
+        var productId = document.getElementById('productId').value;
+        var productName = document.getElementById('productName').value;
+        var userName = document.getElementById('userName').value;
+        var reviewText = document.getElementById('reviewText').value;
+
+        // ✅ Send the review to the server
+        stompClient.send("/shop/review", {}, JSON.stringify({
+            productId: productId,
+            productName: productName,
+            userName: userName,
+            reviewText: reviewText
+        }));
+
+        document.getElementById('reviewForm').reset();
+    }
+
+    function displayReview(review) {
+        var reviewSection = document.getElementById('reviews');
+        var reviewElement = document.createElement('div');
+        reviewElement.innerHTML = "<strong>" + review.userName + ":</strong> " + review.reviewText + " <em>(" + review.date + ")</em>";
+        reviewSection.appendChild(reviewElement);
+    }
+</script>
+
+<!-- ✅ Review Form -->
+<form id="reviewForm" onsubmit="event.preventDefault(); sendReview();">
+    <input type="hidden" id="productId" value="1" />
+    <input type="hidden" id="productName" value="T-Shirt" />
+    <label for="userName">Your Name:</label>
+    <input type="text" id="userName" required><br><br>
+    <label for="reviewText">Your Review:</label><br>
+    <textarea id="reviewText" rows="4" cols="50" required></textarea><br><br>
+    <button type="submit">Submit Review</button>
+</form>
+
+<!-- ✅ Section to Display Reviews -->
+<div id="reviews"></div>
+
 </body>
 </html>
