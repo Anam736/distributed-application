@@ -1,25 +1,24 @@
 package com.example.demo.service;
 
+import com.example.demo.model.OrderModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+
 @Service
 public class OrderFacade {
-
-    @Autowired
     private OrderService orderService;
-
-    @Autowired
     private userservice userService;
-    @Autowired
-    private OrderAdaptorService orderAdapter;
 
+    public OrderFacade(OrderService orderService, userservice userService) {
+        this.orderService = orderService;
+        this.userService = userService;
+    }
 
-    public String placeOrder() {
-        Long userId = userService.getCurrentUserId();
-        String orderConfirmation = orderService.finalizeOrder(userId);
-        orderAdapter.sendOrderConfirmationEmail(userId, orderConfirmation);
-        return orderConfirmation;
-
+    public OrderModel finalizeOrder(BigDecimal totalPrice) {
+        int userId = userService.getCurrentUserId().intValue(); // Fetch the user ID
+        return orderService.finalizeOrder(totalPrice, userId); // Finalize the order with the price and userId
     }
 }
+

@@ -16,15 +16,12 @@ public class SaaSCatalogController {
 
     @Autowired
     private ProductService productService;
-    private static final String API_KEY = "fd0000719";
+//    private static final String API_KEY = "fd0000719";
 
 
     @CrossOrigin(origins = "http://localhost:5173")
     @GetMapping("/catalog")
-    public List<product> getCatalog(@RequestHeader(value = "X-API-KEY", required = true) String apiKey) {
-        if (!API_KEY.equals(apiKey)) {
-            throw new SecurityException("Invalid API Key");
-        }
+    public List<product> getCatalog() {
         return productService.getAllProducts();
     }
 }
