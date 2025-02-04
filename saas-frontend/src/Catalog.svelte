@@ -6,9 +6,10 @@
   onMount(async () => {
     try{
     const response = await fetch('http://localhost:8080/saas/catalog',{
-        headers: {
-          'X-API-KEY': 'fd0000719'
-        }
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-API-KEY': 'fd0000719',        }
 
   });
       if (!response.ok) {
