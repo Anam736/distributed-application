@@ -2,18 +2,17 @@ package com.example.demo.service;
 
 import com.example.demo.model.OrderModel;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 
 @Service
-public class OrderAdaptorService {
+public class OrderAdapter {
     private OrderFacade orderFacade;
     private EmailService eMailService;
 
     @Autowired
-    public OrderAdaptorService(OrderFacade orderFacade, EmailService eMailService) {
+    public OrderAdapter(OrderFacade orderFacade, EmailService eMailService) {
         this.orderFacade = orderFacade;
         this.eMailService = eMailService;
     }
