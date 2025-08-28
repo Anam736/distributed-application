@@ -38,7 +38,6 @@ public class ShoppingCartController {
 //    }
 //}
 
-
     // Add a product to the cart
     @GetMapping("/cart-add/{id}")
     public String addToCart(@PathVariable Long id, Model model) {
